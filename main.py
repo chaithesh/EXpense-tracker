@@ -19,16 +19,14 @@ cursor.execute("""
             )
 """),
 
+def add_expenses():
 
+    print("Welcome to Smart Expense Tracker")
 
-
-
-print("Welcome to Smart Expense Tracker")
-
-title = input("Enter title: ")
-amount = float(input("Enter amount: "))
-category = input("Enter category: ")
-Date = input("Enter Date: ")
+    title = input("Enter title: ")
+    amount = float(input("Enter amount: "))
+    category = input("Enter category: ")
+    Date = input("Enter Date: ")
 
 expenses = [
     {
@@ -89,8 +87,8 @@ print(category_data)
 
 
 #  data saved 
-# for row in data:
-#      print(row)    
+for row in data:
+     print(row)    
 
 
 # print(my_dict)
