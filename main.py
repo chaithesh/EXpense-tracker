@@ -1,106 +1,39 @@
-from itertools import count 
-import aiohttp
-import asyncio
-import requests
-import sqlite3
+from database import get_connection , create_table
+from reports import show_expenses , category_data , total_expenses
+from expense import add_expense , remove_expense
 
+def main():
 
-connection  = sqlite3.connect("expenses.db")
+    connection = get_connection()
+    create_table(connection)
 
-cursor = connection.cursor()
+    while True:
+        print("1. Add Expense")
+        print("2. Show Expenses")
+        print("3. Show Category-wise Expenses")
+        print("4. Show Total Expenses")
+        print("5. Delete expense")
+        print("6. Exit")
 
-cursor.execute("""
-            CREATE TABLE IF NOT EXISTS expenses(
-            id INTEGER PRIMARY KEY AUTOINCREMENT,
-            Title TEXT,
-            Amount REAL,
-            Category TEXT,
-            Date TEXT
-            )
-"""),
+        choice = input("Enter your choice: ")
 
-def add_expenses():
+        if choice == "1":
+            add_expense(connection)
+        elif choice == "2":
+            show_expenses(connection)
+        elif choice == "3":
+            category_data(connection)
+        elif choice == "4":
+            total_expenses(connection)
+        elif choice == "5":
+            remove_expense(connection)
+        elif choice == "6":
+            break
+        else:
+            print("Invalid choice! Please try again.")
 
-    print("Welcome to Smart Expense Tracker")
+    connection.close()
+    
 
-    title = input("Enter title: ")
-    amount = float(input("Enter amount: "))
-    category = input("Enter category: ")
-    Date = input("Enter Date: ")
-
-expenses = [
-    {
-        
-        "title": title,
-        "amount": amount,
-        "category": category,
-        "Date": Date
-    },
-     
-]
-
-print(expenses)
-
-for expense in expenses:
-     cursor.execute("""
-               INSERT INTO expenses(Title,Amount,Category,Date)
-               VALUES(?,?,?,?)
-""",(expense["title"],expense["amount"],expense["category"],expense["Date"]))
-
-
-my_dict = {}
-cursor.execute("SELECT * FROM expenses")
-data = cursor.fetchall()
-
-
-for ele in expenses:
-    if ele["category"] not in my_dict:
-        my_dict[ele["category"]] = []
-    my_dict[ele["category"]].append(ele["amount"])
-
-
-
-#    this function calculates category total expense and  overal total expense amount
-# def total_expense_amount():
-#     total_amt = 0
-#     if not data:
-#         print("No expenses found.")
-#         return
-#     for category, expense in data:
-#              print(category)
-#              # print(expense)
-#              category_amt = sum(expense)
-#              print(category_amt)
-#              total_amt += category_amt
-#     print("Total Expense Amount: ", total_amt)
-
-#  total expenses
-cursor.execute("""
-      SELECT Category,SUM(Amount)
-      FROM expenses
-      GROUP BY Category
-""")
-
-category_data = cursor.fetchall()
-print(category_data)
-
-
-
-#  data saved 
-for row in data:
-     print(row)    
-
-
-# print(my_dict)
-
-
-# total_expense_amount()
-
-
-connection.commit()
-connection.close()
-
-
-
-
-
+if __name__ == "__main__":
+    main()

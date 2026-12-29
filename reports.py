@@ -3,7 +3,7 @@ def show_expenses(connection):
     cursor = connection.cursor()
 
     cursor.execute("SELECT * FROM expenses")
-    data = cursor.fetchAll()
+    data = cursor.fetchall()
 
     print("------All the Expenses-----")
 
@@ -21,7 +21,7 @@ def category_data(connection):
               GROUP BY Category
 """)
 
-    category_details = cursor.fetchAll()
+    category_details = cursor.fetchall()
 
     for category , total in category_details:
         print(category," : ",total)
