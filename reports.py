@@ -7,8 +7,16 @@ def show_expenses(connection):
 
     print("------All the Expenses-----")
 
-    for ele in data:
-        print(ele)
+    for serial_no, expense in enumerate(data,start=1):
+        print(
+            serial_no,
+            expense[1],
+            expense[2],
+            expense[3]
+        )
+
+        print("---------------------------")
+
 
 
 def category_data(connection):
