@@ -1,6 +1,6 @@
 from database import get_connection , create_table
 from reports import show_expenses , category_data , total_expenses
-from expense import add_expense , remove_expense ,update_expense
+from expense import add_expense , remove_expense ,update_expense ,date_arrange
 
 def main():
 
@@ -14,7 +14,8 @@ def main():
         print("4. Show Total Expenses")
         print("5. Delete expense")
         print("6. Update expense")
-        print("7. Exit")
+        print("7. show expense according to date:")
+        print("8. Exit")
 
         choice = input("Enter your choice: ")
 
@@ -31,6 +32,8 @@ def main():
         elif choice == "6":
             update_expense(connection)
         elif choice == "7":
+            date_arrange(connection)
+        elif choice == "8":
             break
         else:
             print("Invalid choice! Please try again.")

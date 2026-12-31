@@ -19,7 +19,7 @@ def create_table(connection):
             Title TEXT,
             Amount REAL,
             Category TEXT,
-            Date TEXT
+            Date DATE
         )
     """
     )

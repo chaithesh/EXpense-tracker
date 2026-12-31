@@ -6,7 +6,7 @@ def add_expense(connection):
     title = input("Enter Title: ")
     amount = float(input("Enter amount: "))
     category = input("Enter the Category: ")
-    date = input("Enter Date: ")
+    date = input("Enter expense date (YYYY-MM-DD): ")
 
     expense = {
         "title": title,
@@ -97,8 +97,20 @@ def update_expense(connection):
         connection.commit()
         print("------Expense updated succesfully-------")
 
-        
 
+def date_arrange(connection):
+
+    cursor = connection.cursor()
+
+    cursor.execute("""
+       SELECT * FROM expenses
+       ORDER BY date ASC;
+    """)  
+
+    expense_according_month = cursor.fetchall()
+   
+    for expense in expense_according_month:
+        print(expense)
 
         
 

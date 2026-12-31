@@ -12,7 +12,8 @@ def show_expenses(connection):
             serial_no,
             expense[1],
             expense[2],
-            expense[3]
+            expense[3],
+            expense[4]
         )
 
         print("---------------------------")
