@@ -1,0 +1,93 @@
+def add_expense(connection):
+
+    print("-------Add expense-------")
+
+
+    title = input("Enter Title: ")
+    amount = float(input("Enter amount: "))
+    category = input("Enter the Category: ")
+    date = input("Enter Date: ")
+
+    expense = {
+        "title": title,
+        "amount":amount,
+        "category":category,
+        "date":date
+    }
+
+
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """
+        INSERT INTO expenses(Title, Amount, Category, Date)
+        VALUES (?, ?, ?, ?)
+    """, (
+        expense["title"],
+        expense["amount"],
+        expense["category"],
+        expense["date"]
+    )
+    )
+
+
+
+    connection.commit()
+
+    print("Expense Added Succesfully")
+
+
+
+def remove_expense(connection):
+
+    # print("Enter the serial no  to delete : ")
+    expense_id = int(input("Enter Expense ID: "))
+
+    cursor = connection.cursor()
+
+    cursor.execute("""SELECT * FROM expenses""")
+    
+    data = cursor.fetchall()
+
+    if 1<= expense_id <= len(data):
+
+        selected_exp = data[expense_id -1]
+        database_id = selected_exp[0]
+
+    
+
+        cursor.execute("""
+         DELETE FROM expenses
+         WHERE  ID = ?;
+          """,(database_id,))
+ 
+        connection.commit()
+
+        print("Expense Deleted Succesfully")
+
+
+def update_expense(connection):
+
+    cursor = connection.cursor()
+
+    cursor.execute("""SELECT * FROM expenses""")
+
+    data = cursor.fetchall()
+
+    serial_number = int(input("Enter Serial Number: "))
+
+    if 1 <= serial_number <= len(data):
+
+        selected_expense = data[serial_number - 1]
+
+        selected_database_id = selected_expense[0]
+
+        print("data: ",data)
+        print("database id is : ",selected_database_id)
+
+
+        
+
+      
+    
+    
