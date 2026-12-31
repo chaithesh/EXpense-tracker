@@ -79,11 +79,25 @@ def update_expense(connection):
     if 1 <= serial_number <= len(data):
 
         selected_expense = data[serial_number - 1]
+        print("Selected Expense: ", selected_expense)
 
         selected_database_id = selected_expense[0]
 
-        print("data: ",data)
-        print("database id is : ",selected_database_id)
+        new_title = input("Enter new title: ")
+        new_amount = float(input("Enter new amount: "))
+        new_category = input("Enter new category: ")
+        new_date = input("Enter new date: ")
+
+        cursor.execute("""
+             UPDATE expenses
+             SET Title = ?, Amount = ? , Category = ?, Date = ?  
+             WHERE id = ?
+        """,(new_title,new_amount,new_category,new_date,selected_database_id))
+
+        connection.commit()
+        print("------Expense updated succesfully-------")
+
+        
 
 
         
